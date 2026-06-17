@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SewTape - API Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="2" width="24" height="24" rx="6" fill="#f5222d"/>
+                        <path d="M8 10h12M8 14h8M8 18h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-sew">Sew</span><span class="brand-tape">Tape</span>
+                </div>
+            </div>
+            <span class="badge">API Builder</span>
+        </div>
+        <ul class="nav-menu">
+            <!-- Core -->
+            <li class="nav-item active" data-page="endpoints">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M17 14v6m-3-3h6"/></svg></span> Endpoints
+            </li>
+            <li class="nav-item" data-page="builder">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg></span> API Builder
+            </li>
+            <li class="nav-item" data-page="test">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span> API Tester
+            </li>
+            <li class="nav-item" data-page="forms">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></span> Forms
+            </li>
+            <li class="nav-divider"></li>
+            <!-- Connections -->
+            <li class="nav-group-label">Connections</li>
+            <li class="nav-item" data-page="db-connections">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span> DB Connections
+            </li>
+            <li class="nav-item" data-page="cache">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span> Cache
+            </li>
+            <li class="nav-divider"></li>
+            <!-- Organization -->
+            <li class="nav-group-label">Organization</li>
+            <li class="nav-item" data-page="projects">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span> Projects
+            </li>
+            <li class="nav-item" data-page="environments">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v10M1 12h6m6 0h10"/></svg></span> Environments
+            </li>
+            <li class="nav-divider"></li>
+            <!-- Monitoring -->
+            <li class="nav-group-label">Monitoring</li>
+            <li class="nav-item" data-page="logs">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span> Logs
+            </li>
+            <li class="nav-divider"></li>
+            <!-- System -->
+            <li class="nav-item" data-page="settings">
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Settings
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="health-status" id="healthStatus">
+                <span class="dot green"></span> Server Online
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- ==================== ENDPOINTS LIST ==================== -->
+        <section class="page active" id="page-endpoints">
+            <div class="page-header">
+                <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M17 14v6m-3-3h6"/></svg></span> API Endpoints</h1>
+                <button class="btn btn-primary" onclick="showBuilder()">
+                    + Create New API
+                </button>
+            </div>
+            <div class="stats-bar" id="statsBar"></div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Method</th>
+                            <th>Path</th>
+                            <th>Phases</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="endpointsTable">
+                        <tr><td colspan="7" class="empty-state">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== API BUILDER ==================== -->
+        <section class="page" id="page-builder">
+            <div class="page-header">
+                <h1 id="builderTitle"><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg></span><span class="builder-title-text">Create New API</span></h1>
+                <button class="btn btn-secondary" onclick="showPage('endpoints')">← Back to List</button>
+            </div>
+
+            <!-- Basic Info -->
+            <div class="card">
+                <h3 class="card-title">📝 Basic Info</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>API Name *</label>
+                        <input type="text" id="epName" placeholder="e.g., Get User Profile">
+                    </div>
+                    <div class="form-group">
+                        <label>HTTP Method</label>
+                        <select id="epMethod">
+                            <option value="GET">GET</option>
+                            <option value="POST">POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                            <option value="PATCH">PATCH</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Project</label>
+                        <select id="epProjectId">
+                            <option value="">No Project</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>API Path * <small>(auto prefixed with /api/dynamic)</small></label>
+                        <div class="input-prefix-group">
+                            <span class="prefix">/api/dynamic</span>
+                            <input type="text" id="epPath" placeholder="/my-api/endpoint">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase Pipeline Visual -->
+            <div class="pipeline">
+                <div class="pipeline-step">1. PARSE</div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">2. PROCESS</div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">3. OUTPUT</div>
+            </div>
+
+            <!-- Phase 1: Parsing -->
+            <div class="card phase-card phase-1">
+                <h3 class="card-title">
+                    <span class="phase-badge">Phase 1</span> Parsing — Input Configuration
+                </h3>
+                <p class="card-desc">Configure how incoming request data is parsed and extracted.</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Data Source</label>
+                        <select id="parseSource">
+                            <option value="body">Request Body (JSON)</option>
+                            <option value="query">Query Parameters</option>
+                            <option value="params">URL Parameters</option>
+                            <option value="headers">Request Headers</option>
+                            <option value="all">All (body + query + params)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Variables (comma separated)</label>
+                        <input type="text" id="parseVariables" placeholder="variable1, variable2">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>JSON Template <small>— Use <code>{{variableName}}</code> for placeholders</small></label>
+                        <textarea id="parseTemplate" rows="8" placeholder='{"name":"{{variable1}}", "address":"{{variable2}}"}'></textarea>
+                        <div class="help-text">
+                            This template defines the input structure. Variables will be auto-detected from <code>{{placeholders}}</code>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: Processing (Multi-Action) -->
+            <div class="card phase-card phase-2">
+                <h3 class="card-title">
+                    <span class="phase-badge">Phase 2</span> Processing — Multi-Action
+                </h3>
+                <p class="card-desc">
+                    Add one or more actions that execute sequentially. Each action's result is available in the next action via
+                    <code>{{_last.field}}</code>, <code>{{_actions.0.data}}</code>, or <code>{{_actions_label.LabelName.data}}</code>.
+                </p>
+
+                <div id="processActions"></div>
+                <button class="btn btn-primary" onclick="addAction('http')" style="margin-top:10px">+ Add HTTP Action</button>
+                <button class="btn btn-secondary" onclick="addAction('database')" style="margin-top:10px">+ Add DB Query Action</button>
+            </div>
+
+            <!-- Phase 3: Output -->
+            <div class="card phase-card phase-3">
+                <h3 class="card-title">
+                    <span class="phase-badge">Phase 3</span> Output — Response Mapping
+                </h3>
+                <p class="card-desc">Configure the final response format.</p>
+
+                <div class="form-group">
+                    <label>Output Source</label>
+                    <select id="outputSource">
+                        <option value="process">From Processing Result</option>
+                        <option value="input">From Input Data</option>
+                        <option value="combined">Combined (Input + Process)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Output Mode</label>
+                    <select id="outputMode" onchange="toggleOutputMode()">
+                        <option value="passthrough">Passthrough (raw result)</option>
+                        <option value="template">Template Mapping</option>
+                        <option value="fields">Field Mapping</option>
+                    </select>
+                </div>
+
+                <!-- Template Output -->
+                <div id="outputTemplate" class="output-section hidden">
+                    <div class="form-group full-width">
+                        <label>Response Template <small>— Map results to custom response</small></label>
+                        <textarea id="outputTemplateText" rows="8" placeholder='{
+  "status": "success",
+  "data": {
+    "user": "{{process.name}}",
+    "email": "{{process.email}}",
+    "input_received": "{{input}}"
+  }
+}'></textarea>
+                        <div class="help-text">
+                            Available references: <code>{{input.body.field}}</code>, <code>{{process.data.field}}</code>, <code>{{_prev}}</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Field Mapping Output -->
+                <div id="outputFields" class="output-section hidden">
+                    <div class="form-group full-width">
+                        <label>Field Mapping (JSON) <small>— Map output fields</small></label>
+                        <textarea id="outputFieldMap" rows="8" placeholder='{
+  "result_name": "{{process.data.name}}",
+  "result_email": "{{process.data.email}}",
+  "original_input": "{{input.body}}"
+}'></textarea>
+                    </div>
+                </div>
+
+                <!-- Wrap Response -->
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>
+                        <input type="checkbox" id="outputWrap"> 
+                        Wrap response in standard format
+                    </label>
+                </div>
+                <div id="outputWrapConfig" class="hidden">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Data Key</label>
+                            <input type="text" id="wrapKey" value="data">
+                        </div>
+                        <div class="form-group">
+                            <label>Status Field</label>
+                            <input type="text" id="wrapStatusField" value="status">
+                        </div>
+                        <div class="form-group">
+                            <label>Message Field</label>
+                            <input type="text" id="wrapMessageField" value="message">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cache Strategy -->
+            <div class="card phase-card" style="border-left-color: var(--yellow);">
+                <h3 class="card-title">
+                    <span class="phase-badge" style="background: var(--yellow-bg); color: var(--yellow);">Cache</span> Cache Strategy
+                </h3>
+                <p class="card-desc">Configure caching for this endpoint. Only GET requests are cached by default.</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Cache Connection</label>
+                        <select id="cacheConnectionId" onchange="toggleCacheConfig()">
+                            <option value="none">No Cache</option>
+                            <option value="memory">In-Memory (Default)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>TTL (seconds)</label>
+                        <input type="number" id="cacheTTL" value="60" min="1" placeholder="60">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Cache Key Template <small>— Build unique keys from request data</small></label>
+                        <input type="text" id="cacheKeyTemplate" placeholder="e.g. {{path}}:{{body.userId}} or {{ip}}:{{query.category}}">
+                        <div class="help-text">
+                            Tokens: <code>{{ip}}</code> <code>{{path}}</code> <code>{{method}}</code> <code>{{body.field}}</code> <code>{{query.param}}</code> <code>{{header.Name}}</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button class="btn btn-primary btn-lg" onclick="saveEndpoint()">
+                    💾 Save API Endpoint
+                </button>
+                <button class="btn btn-secondary btn-lg" onclick="showPage('endpoints')">Cancel</button>
+            </div>
+        </section>
+
+        <!-- ==================== DB CONNECTIONS ==================== -->
+        <section class="page" id="page-db-connections">
+            <div class="page-header">
+                <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span> Database Connections</h1>
+                <button class="btn btn-primary" onclick="showDBModal()">+ Add Connection</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Host</th>
+                            <th>Database</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dbConnectionsTable">
+                        <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== LOGS ==================== -->
+        <section class="page" id="page-logs">
+            <div class="page-header">
+                <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span> API Request Logs</h1>
+                <div>
+                    <button class="btn btn-secondary" onclick="refreshLogs()">🔄 Refresh</button>
+                    <button class="btn btn-danger" onclick="clearLogs()">🗑️ Clear All</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Method</th>
+                            <th>Path</th>
+                            <th>Status</th>
+                            <th>Duration</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsTable">
+                        <tr><td colspan="6" class="empty-state">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== CACHE CONNECTIONS ==================== -->
+        <section class="page" id="page-cache">
+            <div class="page-header">
+                <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span> Cache Connections</h1>
+                <button class="btn btn-primary" onclick="showCacheModal()">+ Add Connection</button>
+            </div>
+
+            <!-- Cache Stats -->
+            <div class="stats-bar" id="cacheStats"></div>
+
+            <!-- Connections Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Host</th>
+                            <th>DB Index</th>
+                            <th>Default TTL</th>
+                            <th>Key Prefix</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cacheConnectionsTable">
+                        <tr><td colspan="7" class="empty-state">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Set Key -->
+            <div class="card" style="margin-top: 22px;">
+                <h3 class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Set Cache Key</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Key</label>
+                        <input type="text" id="manualCacheKey" placeholder="e.g. my-cache-key or {{ip}}:{{path}}">
+                    </div>
+                    <div class="form-group">
+                        <label>TTL (seconds) <small>— 0 = no expiry</small></label>
+                        <input type="number" id="manualCacheTTL" value="300" min="0" placeholder="300">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Value (JSON or text)</label>
+                        <textarea id="manualCacheValue" rows="4" placeholder='{"data": "hello world"}'></textarea>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="setManualCacheKey()">💾 Set Key</button>
+            </div>
+
+            <!-- Cache Entries -->
+            <div class="table-container" style="margin-top: 22px;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Key</th>
+                            <th>Hits</th>
+                            <th>Size</th>
+                            <th>TTL Left</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cacheEntriesTable">
+                        <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== API TESTER ==================== -->
+        <section class="page" id="page-test">
+            <div class="page-header">
+                <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span> API Tester</h1>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Send Test Request</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Endpoint</label>
+                        <select id="testEndpoint"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Method</label>
+                        <input type="text" id="testMethod" value="GET" readonly>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Request Body (JSON) <small>— For POST/PUT/PATCH</small></label>
+                        <textarea id="testBody" rows="6" placeholder='{"variable1": "value1", "variable2": "value2"}'></textarea>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="sendTestRequest()">🚀 Send Request</button>
+            </div>
+            <div class="card" id="testResult" style="display: none;">
+                <h3 class="card-title">Response</h3>
+                <div class="result-meta" id="testResultMeta"></div>
+                <pre class="code-block" id="testResultBody"></pre>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS PAGE ==================== -->
+        <section class="page" id="page-projects">
+        <div class="page-header">
+            <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span> Projects</h1>
+            <button class="btn btn-primary" onclick="showProjectModal()">+ New Project</button>
+        </div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Endpoints</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="projectsTable">
+                    <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== ENVIRONMENTS PAGE ==================== -->
+    <section class="page" id="page-environments">
+        <div class="page-header">
+            <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v10M1 12h6m6 0h10"/></svg></span> Environments</h1>
+            <button class="btn btn-primary" onclick="showEnvModal()">+ New Environment</button>
+        </div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Project</th>
+                        <th>Variables</th>
+                        <th>Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="envsTable">
+                    <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== FORMS LIST PAGE ==================== -->
+    <section class="page" id="page-forms">
+        <div class="page-header">
+            <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></span> Form Builder</h1>
+            <button class="btn btn-primary" onclick="showFormBuilder()">+ Create New Form</button>
+        </div>
+        <div class="stats-bar" id="formStatsBar"></div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Name</th>
+                        <th>Slug</th>
+                        <th>Visibility</th>
+                        <th>Fields</th>
+                        <th>Submissions</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="formsTable">
+                    <tr><td colspan="8" class="empty-state">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== FORM BUILDER PAGE ==================== -->
+    <section class="page" id="page-form-builder">
+        <div class="page-header">
+            <h1 id="formBuilderTitle"><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></span><span class="form-builder-title-text">Create New Form</span></h1>
+            <button class="btn btn-secondary" onclick="showPage('forms')">← Back to List</button>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="card">
+            <h3 class="card-title">📝 Basic Info</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Form Name *</label>
+                    <input type="text" id="formName" placeholder="e.g. Contact Us Form">
+                </div>
+                <div class="form-group">
+                    <label>Slug <small>— URL-friendly identifier</small></label>
+                    <div class="input-prefix-group">
+                        <span class="prefix">/form/</span>
+                        <input type="text" id="formSlug" placeholder="contact-us">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea id="formDescription" rows="2" placeholder="Optional form description"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visibility & Access -->
+        <div class="card">
+            <h3 class="card-title">🔒 Visibility & Access</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Visibility</label>
+                    <select id="formVisibility" onchange="toggleFormVisibility()">
+                        <option value="public">Public — Anyone can access</option>
+                        <option value="private">Private — Token required</option>
+                    </select>
+                </div>
+                <div class="form-group" id="formAccessTokenGroup" style="display:none">
+                    <label>Access Token <small>— Required for private forms</small></label>
+                    <div style="display:flex;gap:8px">
+                        <input type="text" id="formAccessToken" placeholder="Token for private access" style="flex:1">
+                        <button class="btn btn-secondary btn-sm" onclick="generateFormToken()">🔄 Generate</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Project</label>
+                    <select id="formProjectId">
+                        <option value="">No Project</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Success Message</label>
+                    <input type="text" id="formSuccessMessage" value="Thank you for your submission!" placeholder="Message shown after submission">
+                </div>
+                <div class="form-group">
+                    <label>Redirect URL <small>— Optional, after submit</small></label>
+                    <input type="text" id="formRedirectUrl" placeholder="https://example.com/thank-you">
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Fields -->
+        <div class="card">
+            <h3 class="card-title">📋 Form Fields</h3>
+            <p class="card-desc">Add and configure fields for your form. Drag to reorder.</p>
+            <div id="formFieldsList"></div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                <button class="btn btn-primary btn-sm" onclick="addFormField('text')">+ Text</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('email')">+ Email</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('number')">+ Number</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('textarea')">+ Textarea</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('select')">+ Select</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('checkbox')">+ Checkbox</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('radio')">+ Radio</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('date')">+ Date</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('phone')">+ Phone</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('url')">+ URL</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('file')">+ File</button>
+                <button class="btn btn-primary btn-sm" onclick="addFormField('hidden')">+ Hidden</button>
+            </div>
+        </div>
+
+        <!-- Submit Action -->
+        <div class="card">
+            <h3 class="card-title">⚡ Submit Action <small style="font-weight:400;color:var(--text-dim)"> — What happens after submission?</small></h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Action Type</label>
+                    <select id="formSubmitActionType" onchange="toggleSubmitAction()">
+                        <option value="none">None — Just store submission</option>
+                        <option value="webhook">Webhook — Send to URL</option>
+                        <option value="api_endpoint">API Endpoint — Trigger SewTape endpoint</option>
+                    </select>
+                </div>
+                <div class="form-group" id="webhookUrlGroup" style="display:none">
+                    <label>Webhook URL</label>
+                    <input type="text" id="formWebhookUrl" placeholder="https://hooks.example.com/...">
+                </div>
+                <div class="form-group" id="webhookMethodGroup" style="display:none">
+                    <label>Webhook Method</label>
+                    <select id="formWebhookMethod">
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="PATCH">PATCH</option>
+                    </select>
+                </div>
+                <div class="form-group" id="endpointPathGroup" style="display:none">
+                    <label>API Endpoint Path</label>
+                    <input type="text" id="formEndpointPath" placeholder="/api/dynamic/my-endpoint">
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+            <button class="btn btn-primary btn-lg" onclick="saveForm()">💾 Save Form</button>
+            <button class="btn btn-secondary btn-lg" onclick="showPage('forms')">Cancel</button>
+        </div>
+    </section>
+
+    <!-- ==================== FORM SUBMISSIONS PAGE ==================== -->
+    <section class="page" id="page-form-submissions">
+        <div class="page-header">
+            <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span> <span id="submissionsTitle">Form Submissions</span></h1>
+            <div style="display:flex;gap:8px">
+                <button class="btn btn-secondary" onclick="refreshSubmissions()">🔄 Refresh</button>
+                <button class="btn btn-danger" onclick="clearAllSubmissions()">🗑️ Clear All</button>
+                <button class="btn btn-secondary" onclick="showPage('forms')">← Back to Forms</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Data</th>
+                        <th>IP</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="submissionsTable">
+                    <tr><td colspan="4" class="empty-state">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== SETTINGS PAGE ==================== -->
+    <section class="page" id="page-settings">
+        <div class="page-header">
+            <h1><span class="header-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Settings</h1>
+        </div>
+        <div class="card">
+            <h3 class="card-title">🔐 API Token Authentication</h3>
+            <p class="card-desc">Protect your dynamic API endpoints with a static token. Clients must include the token in the <code>Authorization: Bearer &lt;token&gt;</code> header or <code>?_token=</code> query parameter.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Auth Enabled</label>
+                    <select id="authEnabled">
+                        <option value="0">Disabled (Open Access)</option>
+                        <option value="1">Enabled (Token Required)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Current Token</label>
+                    <input type="text" id="authTokenDisplay" readonly placeholder="No token set" style="opacity:0.7">
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center">
+                <button class="btn btn-primary" onclick="saveTokenSettings()">💾 Save Settings</button>
+                <button class="btn btn-secondary" onclick="generateToken()">🔄 Generate New Token</button>
+                <button class="btn btn-secondary" onclick="copyToken()">📋 Copy Token</button>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-overlay" onclick="closeProjectModal()"></div>
+        <div class="modal-content">
+            <h3 id="projectModalTitle">New Project</h3>
+            <input type="hidden" id="projectEditId">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Project Name *</label>
+                    <input type="text" id="projectName" placeholder="e.g. My API Project">
+                </div>
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea id="projectDesc" rows="3" placeholder="Optional description..."></textarea>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveProject()">💾 Save</button>
+                <button class="btn btn-secondary" onclick="closeProjectModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Environment Modal -->
+    <div class="modal" id="envModal">
+        <div class="modal-overlay" onclick="closeEnvModal()"></div>
+        <div class="modal-content">
+            <h3 id="envModalTitle">New Environment</h3>
+            <input type="hidden" id="envEditId">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Environment Name *</label>
+                    <input type="text" id="envName" placeholder="e.g. Development, Staging, Production">
+                </div>
+                <div class="form-group full-width">
+                    <label>Project *</label>
+                    <select id="envProjectId"></select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Variables (JSON)</label>
+                    <textarea id="envVariables" rows="8" placeholder='{"base_url": "https://api.example.com", "api_key": "sk-xxx", "timeout": 3000}'></textarea>
+                    <div class="help-text">Define key-value pairs as JSON. These variables can be used in API Builder templates.</div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveEnv()">💾 Save</button>
+                <button class="btn btn-secondary" onclick="closeEnvModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Field Edit Modal -->
+    <div class="modal" id="fieldEditModal">
+        <div class="modal-overlay" onclick="closeFieldEditModal()"></div>
+        <div class="modal-content">
+            <h3 id="fieldEditModalTitle">Edit Field</h3>
+            <input type="hidden" id="fieldEditIndex" value="-1">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Field Label *</label>
+                    <input type="text" id="fieldLabel" placeholder="e.g. Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Field Name <small>— Unique identifier</small></label>
+                    <input type="text" id="fieldName" placeholder="e.g. full_name">
+                </div>
+                <div class="form-group">
+                    <label>Field Type</label>
+                    <select id="fieldType" onchange="toggleFieldTypeOptions()">
+                        <option value="text">Text</option>
+                        <option value="email">Email</option>
+                        <option value="number">Number</option>
+                        <option value="textarea">Textarea</option>
+                        <option value="select">Select (Dropdown)</option>
+                        <option value="checkbox">Checkbox</option>
+                        <option value="radio">Radio Group</option>
+                        <option value="date">Date</option>
+                        <option value="phone">Phone</option>
+                        <option value="url">URL</option>
+                        <option value="file">File Upload</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Placeholder</label>
+                    <input type="text" id="fieldPlaceholder" placeholder="Placeholder text">
+                </div>
+                <div class="form-group">
+                    <label>Default Value</label>
+                    <input type="text" id="fieldDefault" placeholder="Default value">
+                </div>
+                <div class="form-group">
+                    <label>Required</label>
+                    <select id="fieldRequired">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group full-width" id="fieldOptionsGroup" style="display:none">
+                    <label>Options <small>— One per line (value:label format, or just label)</small></label>
+                    <textarea id="fieldOptions" rows="4" placeholder="option1:Option 1\noption2:Option 2\noption3"></textarea>
+                </div>
+                <div class="form-group full-width" id="fieldValidationGroup">
+                    <label>Validation Pattern <small>— Regex for custom validation</small></label>
+                    <input type="text" id="fieldPattern" placeholder="e.g. ^[A-Za-z]+$">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveFieldEdit()">💾 Save Field</button>
+                <button class="btn btn-secondary" onclick="closeFieldEditModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submission Detail Modal -->
+    <div class="modal" id="submissionModal">
+        <div class="modal-overlay" onclick="closeSubmissionModal()"></div>
+        <div class="modal-content modal-lg">
+            <h3>Submission Details</h3>
+            <pre class="code-block" id="submissionDetail"></pre>
+            <div class="form-actions" style="margin-top:16px">
+                <button class="btn btn-secondary" onclick="closeSubmissionModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DB Connection Modal -->
+    <div class="modal" id="dbModal">
+        <div class="modal-overlay" onclick="closeDBModal()"></div>
+        <div class="modal-content">
+            <h3 id="dbModalTitle">Add DB Connection</h3>
+            <input type="hidden" id="dbEditId">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Connection Name *</label>
+                    <input type="text" id="dbName" placeholder="My SQLite DB">
+                </div>
+                <div class="form-group full-width">
+                    <label>Type</label>
+                    <select id="dbType">
+                        <option value="sqlite">SQLite</option>
+                        <option value="mysql" disabled>MySQL (coming soon)</option>
+                        <option value="postgresql" disabled>PostgreSQL (coming soon)</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Database File Path <small>— For SQLite</small></label>
+                    <input type="text" id="dbDatabase" placeholder="C:/path/to/database.db">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveDBConnection()">💾 Save</button>
+                <button class="btn btn-secondary" onclick="closeDBModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cache Connection Modal -->
+    <div class="modal" id="cacheModal">
+        <div class="modal-overlay" onclick="closeCacheModal()"></div>
+        <div class="modal-content">
+            <h3 id="cacheModalTitle">Add Cache Connection</h3>
+            <input type="hidden" id="cacheEditId">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Connection Name *</label>
+                    <input type="text" id="cacheConnName" placeholder="My Redis Cache">
+                </div>
+                <div class="form-group full-width">
+                    <label>Type</label>
+                    <select id="cacheConnType">
+                        <option value="memory">In-Memory</option>
+                        <option value="redis">Redis</option>
+                        <option value="memcached">Memcached</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Host</label>
+                    <input type="text" id="cacheConnHost" placeholder="127.0.0.1">
+                </div>
+                <div class="form-group">
+                    <label>Port</label>
+                    <input type="number" id="cacheConnPort" placeholder="6379">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="cacheConnPassword" placeholder="(optional)">
+                </div>
+                <div class="form-group">
+                    <label>DB Index</label>
+                    <input type="number" id="cacheConnDbIndex" value="0" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Default TTL (seconds)</label>
+                    <input type="number" id="cacheConnDefaultTTL" value="60" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Key Prefix</label>
+                    <input type="text" id="cacheConnKeyPrefix" placeholder="e.g. myapp:">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveCacheConnection()">💾 Save</button>
+                <button class="btn btn-secondary" onclick="closeCacheModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Detail Modal -->
+    <div class="modal" id="logModal">
+        <div class="modal-overlay" onclick="closeLogModal()"></div>
+        <div class="modal-content modal-lg">
+            <h3>Request Details</h3>
+            <pre class="code-block" id="logDetailContent"></pre>
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="closeLogModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

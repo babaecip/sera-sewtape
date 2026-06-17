@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Form...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --bg-card: #1a1b26;
+            --border: #2e3040;
+            --text: #f0f1f5;
+            --text-muted: #9ca0b0;
+            --accent: #f5222d;
+            --accent-hover: #d41d24;
+            --green: #2ecc71;
+            --radius: 10px;
+            --radius-sm: 6px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-group label .required-star {
+            color: var(--accent);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: #23242f;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(245, 34, 45, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .checkbox-group input,
+        .radio-group input {
+            width: auto;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px 24px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 4px 16px rgba(245, 34, 45, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message .check-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(46, 204, 113, 0.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .success-message h2 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--green);
+        }
+
+        .success-message p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .error-message h2 {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .error-message p {
+            color: var(--text-muted);
+        }
+
+        .form-footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.72rem;
+            color: #5e6175;
+        }
+
+        .form-footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .loading .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .field-error {
+            border-color: var(--accent) !important;
+        }
+
+        .field-error-message {
+            color: var(--accent);
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container" id="formContainer">
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading form...</p>
+        </div>
+    </div>
+
+    <script>
+        const slug = window.location.pathname.split('/form/')[1];
+        const container = document.getElementById('formContainer');
+
+        async function loadForm() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const token = urlParams.get('token') || '';
+
+                let apiUrl = `/api/form/${slug}`;
+                if (token) apiUrl += `?token=${encodeURIComponent(token)}`;
+
+                const res = await fetch(apiUrl);
+                const result = await res.json();
+
+                if (!result.success) {
+                    container.innerHTML = `
+                        <div class="error-message">
+                            <h2>⚠️ Form Not Available</h2>
+                            <p>${result.error || 'This form could not be loaded.'}</p>
+                        </div>`;
+                    return;
+                }
+
+                const form = result.data;
+                const fields = JSON.parse(form.fields_config || '[]');
+
+                document.title = form.name || 'Form';
+
+                let fieldsHTML = '';
+                fields.forEach(field => {
+                    const reqStar = field.required ? '<span class="required-star">*</span>' : '';
+                    const reqAttr = field.required ? 'required' : '';
+                    const patternAttr = field.pattern ? `pattern="${field.pattern}"` : '';
+                    const placeholder = field.placeholder || '';
+                    const defaultVal = field.default_value || '';
+
+                    switch (field.type) {
+                        case 'textarea':
+                            fieldsHTML += `
+                                <div class="form-group">
+                                    <label>${field.label} ${reqStar}</label>
+                                    <textarea name="${field.name}" placeholder="${placeholder}" ${reqAttr}>${defaultVal}</textarea>
+                                </div>`;
+                            break;
+
+                        case 'select':
+                            const selectOpts = (field.options || []).map(o => {
+                                const val = typeof o === 'string' ? o : o.value;
+                                const lbl = typeof o === 'string' ? o : o.label;
+                                return `<option value="${val}">${lbl}</option>`;
+                            }).join('');
+                            fieldsHTML += `
+                                <div class="form-group">
+                                    <label>${field.label} ${reqStar}</label>
+                                    <select name="${field.name}" ${reqAttr}>
+                                        <option value="">${placeholder || 'Select...'}</option>
+                                        ${selectOpts}
+                                    </select>
+                                </div>`;
+                            break;
+
+                        case 'checkbox':
+                            const checkboxOpts = (field.options || []).map(o => {
+                                const val = typeof o === 'string' ? o : o.value;
+                                const lbl = typeof o === 'string' ? o : o.label;
+                                return `<label><input type="checkbox" name="${field.name}" value="${val}"> ${lbl}</label>`;
+                            }).join('');
+                            fieldsHTML += `
+                                <div class="form-group">
+                                    <label>${field.label} ${reqStar}</label>
+                                    <div class="checkbox-group">${checkboxOpts}</div>
+                                </div>`;
+                            break;
+
+                        case 'radio':
+                            const radioOpts = (field.options || []).map(o => {
+                                const val = typeof o === 'string' ? o : o.value;
+                                const lbl = typeof o === 'string' ? o : o.label;
+                                return `<label><input type="radio" name="${field.name}" value="${val}" ${field.required ? 'required' : ''}> ${lbl}</label>`;
+                            }).join('');
+                            fieldsHTML += `
+                                <div class="form-group">
+                                    <label>${field.label} ${reqStar}</label>
+                                    <div class="radio-group">${radioOpts}</div>
+                                </div>`;
+                            break;
+
+                        case 'file':
+                            fieldsHTML += `
+                                <div class="form-group">
+                                    <label>${field.label} ${reqStar}</label>
+                                    <input type="file" name="${field.name}" ${reqAttr} style="padding:8px">
+                                </div>`;
+                            break;
+
+                        case 'hidden':
+                            fieldsHTML += `<input type="hidden" name="${field.name}" value="${defaultVal}">`;
+                            break;
+
+                        default:
+                            fieldsHTML += `
+                                <div class="form-group">
+                                    <label>${field.label} ${reqStar}</label>
+                                    <input type="${field.type === 'phone' ? 'tel' : field.type}" 
+                                           name="${field.name}" 
+                                           placeholder="${placeholder}" 
+                                           value="${defaultVal}"
+                                           ${reqAttr} ${patternAttr}>
+                                </div>`;
+                    }
+                });
+
+                container.innerHTML = `
+                    <div class="form-header">
+                        <h1>${form.name}</h1>
+                        ${form.description ? `<p>${form.description}</p>` : ''}
+                    </div>
+                    <form id="publicForm" onsubmit="handleSubmit(event)">
+                        ${fieldsHTML}
+                        <button type="submit" class="btn-submit" id="submitBtn">Submit</button>
+                    </form>
+                    <div class="form-footer">
+                        Powered by <a href="/admin">SewTape</a>
+                    </div>`;
+
+            } catch (err) {
+                container.innerHTML = `
+                    <div class="error-message">
+                        <h2>⚠️ Error</h2>
+                        <p>Failed to load form: ${err.message}</p>
+                    </div>`;
+            }
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Remove previous errors
+            form.querySelectorAll('.field-error-message').forEach(el => el.remove());
+            form.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+
+            // Validate
+            let hasError = false;
+            form.querySelectorAll('[required]').forEach(input => {
+                if (!input.value || (input.type === 'checkbox' && !input.checked)) {
+                    input.classList.add('field-error');
+                    const err = document.createElement('div');
+                    err.className = 'field-error-message';
+                    err.textContent = 'This field is required';
+                    input.parentElement.appendChild(err);
+                    hasError = true;
+                }
+            });
+
+            if (hasError) return;
+
+            // Collect data
+            const formData = new FormData(form);
+            const data = {};
+            for (const [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) data[key].push(value);
+                    else data[key] = [data[key], value];
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const token = urlParams.get('token') || '';
+
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) headers['X-Form-Token'] = token;
+
+                const body = { ...data };
+                if (token) body._token = token;
+
+                const res = await fetch(`/api/form/${slug}`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify(body)
+                });
+
+                const result = await res.json();
+
+                if (result.success) {
+                    container.innerHTML = `
+                        <div class="success-message">
+                            <div class="check-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2ecc71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <h2>Thank You!</h2>
+                            <p>${result.message || 'Your submission has been received.'}</p>
+                        </div>`;
+
+                    if (result.redirect_url) {
+                        setTimeout(() => { window.location.href = result.redirect_url; }, 2000);
+                    }
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit';
+                    container.innerHTML = `
+                        <div class="error-message">
+                            <h2>⚠️ Submission Failed</h2>
+                            <p>${result.error || 'Something went wrong. Please try again.'}</p>
+                            <button onclick="loadForm()" style="margin-top:16px;padding:8px 20px;background:var(--accent);color:white;border:none;border-radius:6px;cursor:pointer">Try Again</button>
+                        </div>`;
+                }
+            } catch (err) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit';
+                alert('Network error: ' + err.message);
+            }
+        }
+
+        loadForm();
+    </script>
+</body>
+</html>
